@@ -551,6 +551,24 @@ footer .loc{margin:4px 0}
 .hero-in{margin-top:6px!important}
 .hero-in .logo.eye{width:118px!important;filter:drop-shadow(0 8px 16px rgba(43,34,28,.22))!important}
 .hero h1{margin-top:22px!important}
+/* warm, eased fade: photo melts into sand instead of going grey */
+.hero picture{position:relative!important;display:block;overflow:hidden}
+.hero .photo{-webkit-mask-image:none!important;mask-image:none!important}
+.hero picture::after{content:"";position:absolute;left:0;right:0;bottom:0;height:52%;pointer-events:none;
+ background:linear-gradient(180deg,
+  rgba(243,236,225,0) 0%,
+  rgba(226,170,118,.10) 14%,
+  rgba(232,186,140,.26) 28%,
+  rgba(237,203,166,.46) 42%,
+  rgba(240,217,190,.66) 56%,
+  rgba(242,228,210,.83) 70%,
+  rgba(243,234,222,.94) 84%,
+  #F3ECE1 100%)}
+.hero picture::before{content:"";position:absolute;left:0;right:0;bottom:0;height:40%;z-index:1;pointer-events:none;
+ -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+ -webkit-mask-image:linear-gradient(180deg,transparent,#000 70%);mask-image:linear-gradient(180deg,transparent,#000 70%)}
+.hero picture::after{z-index:2}
+.hero-in{margin-top:-18px!important;position:relative;z-index:3}
 </style>
 </head>
 <body>
